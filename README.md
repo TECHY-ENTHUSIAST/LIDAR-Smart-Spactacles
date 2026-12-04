@@ -1,65 +1,81 @@
 # LiDAR-Based Smart Guidance Spectacles
 
-## Project Overview
-
-LiDAR-Based Smart Guidance Spectacles is a wearable assistive technology concept designed to help visually impaired individuals navigate safely through real-time obstacle detection and haptic feedback.
-
-Unlike traditional white canes or audio-based navigation systems, the proposed solution provides silent, hands-free guidance while preserving the user's environmental awareness.
+> **Status:** Hardware Concept, Architecture Deck & Reference ESP32 Firmware (**Team SolveX**)  
+> Wearable assistive spectacles using **LiDAR**, **ESP32**, and **silent haptic vibration feedback** to help visually impaired users detect head- and chest-level obstacles.
 
 ---
 
-## Problem Statement
+## Project Overview
 
-Millions of visually impaired people face difficulties detecting head-level and chest-level obstacles. Existing navigation aids often have limited detection range, reduced accuracy, or rely heavily on audio feedback.
+Traditional white canes detect ground-level obstacles well but offer limited protection against upper-body, head-level, and overhanging hazards. Audio-only navigation aids can mask crucial environmental sounds such as traffic.
 
-This project proposes an affordable wearable alternative using embedded systems and LiDAR sensing.
+**LiDAR Smart Spectacles** explores a lightweight, hands-free wearable alternative that measures forward obstacle distance with LiDAR and communicates proximity through intuitive, graded haptic vibration pulses.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    BATT["Rechargeable Battery"] --> ESP["ESP32 Microcontroller"]
+    LIDAR["LiDAR Sensor\nForward Distance (UART/I2C)"] --> ESP
+    ESP -->|"PWM Signal"| DRV["Transistor + Flyback Diode\nHaptic Driver"]
+    DRV --> VIB["Vibration Motor\nGraded Tactile Alerts"]
+```
+
+Detailed hardware breakdown, cost estimate, and alert zone logic are documented in [docs/hardware_architecture.md](./docs/hardware_architecture.md).
+
+---
+
+## Hardware Stack & Estimated Cost
+
+Estimated prototype cost (from presentation deck): **`₹2,500 – ₹4,000`**
+
+- **ESP32 Microcontroller** — Distance reading, noise filtering, and PWM haptic modulation
+- **Compact LiDAR Module** — Real-time obstacle distance measurement
+- **Driver Stage (Transistor + Flyback Diode)** — Safe current switching and inductive spike protection
+- **Haptic Vibration Motor** — Silent, eyes-free tactile feedback
+- **Rechargeable Battery** — Portable power supply
 
 ---
 
 ## Key Features
 
-- Real-time obstacle detection
-- LiDAR-based distance measurement
-- Haptic vibration feedback
-- Hands-free wearable design
-- Lightweight and affordable
-- Low power consumption
-- Indoor and outdoor usability
+- Real-time head- and chest-level obstacle detection
+- Silent, non-intrusive haptic vibration cues instead of blocking ambient audio
+- Hands-free wearable form factor with low-cost off-the-shelf components
+- Distance-proportional alert intensity (caution -> near -> hazard)
 
 ---
 
-## Technologies
+## Repository Structure
 
-- ESP32
-- LiDAR Sensor
-- Embedded Systems
-- IoT
-- Sensor Fusion
-- Haptic Feedback
-- Edge AI (Future Scope)
+```text
+LIDAR-Smart-Spectacles/
+├── docs/
+│   ├── LiDAR_Smart_Spectacles_Presentation.pdf  # Original Team SolveX concept presentation
+│   └── hardware_architecture.md                 # Block diagram, BOM & distance-zone mapping
+├── firmware/
+│   └── lidar_haptic_spectacles/
+│       └── lidar_haptic_spectacles.ino          # Reference ESP32 LiDAR-to-PWM haptic sketch
+├── LICENSE
+└── README.md
+```
+
+> **Note:** `firmware/lidar_haptic_spectacles/lidar_haptic_spectacles.ino` is a **reference/starter implementation** matching the hardware architecture described in the presentation deck. Verify your LiDAR sensor's UART/I2C pinout and voltage levels before flashing.
 
 ---
 
 ## Future Enhancements
 
-- AI-powered object recognition
-- Dual camera integration
-- GPS navigation
-- Bluetooth connectivity
-- Mobile application
-- Fall detection
-- Emergency alert system
+- AI-assisted object and curb/stair recognition
+- Dual-sensor / camera fusion for wider field of view
+- Bluetooth companion mobile app & GPS turn-by-turn cues
+- Fall detection and emergency alert trigger
 
 ---
 
-## Repository Contents
+## Author & License
 
-- Project Presentation (PDF)
-
----
-
-## Author
-
-**Aman Gupta**
-
-(B.E. Electronics and Computer Science)
+**Aman Gupta** — B.E. Electronics and Computer Science (`TECHY-ENTHUSIAST` / Team SolveX)  
+Licensed under the [MIT License](./LICENSE).
